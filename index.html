@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Counter</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        #container{
+            margin: 35px auto;
+            text-align: center;
+            background-color: orange;
+            width: 60vw;
+            box-shadow: 5px 5px 11px rgba(0,0,0,0.3);
+            border-radius: 10px;
+        }
+        h1{
+            padding: 5px;
+            padding-top: 15px;
+            padding-bottom: 25px;
+            
+        }
+        p{
+            font-size: 30px;
+            padding-top: 5px;
+            padding-bottom: 30px;
+        }
+        #box{
+            padding: 60px;
+            font-size: 20px;
+        }
+        #cbtn{
+            margin-bottom: 15px;
+            padding: 10px 45px;
+            font-size: 17px;
+            border-radius: 5px;
+            border: none;
+            background-color: red;
+            color: black;
+            cursor: pointer;
+        }
+        #cbtn:hover{
+            background-color: #222;
+            color: whitesmoke;
+        }
+        
+    </style>
+</head>
+<body>
+    <div id="container">
+    <h1>Word and Character counter</h1>
+    <textarea id="box" cols="35" rows="11"></textarea>
+    <p>
+        <span id="word">0</span> Words and <span id="char">0</span> Characters
+    </p>
+    <button id="cbtn">Clear</button>
+    </div>
+    <script>
+        let textbox=document.getElementById("box");
+
+        textbox.addEventListener("input",function(){
+            var text=this.value;
+            var char=text.length;
+            document.getElementById("char").innerHTML=char;
+
+            let words=text.split(" ");
+            document.getElementById("word").innerHTML=words.length;
+        })
+        cbtn.addEventListener("click",()=>{
+            box.value="";
+            word.textContent="0";
+            char.textContent="0";
+        })
+    </script>
+</body>
+</html>
